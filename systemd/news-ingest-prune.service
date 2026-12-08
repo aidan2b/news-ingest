@@ -1,0 +1,8 @@
+[Unit]
+Description=Prune old staged news files
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/news-ingest/ingest.py --prune
+Nice=10
+IOSchedulingClass=idle

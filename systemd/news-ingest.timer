@@ -1,0 +1,11 @@
+[Unit]
+Description=Poll news feeds every 15 minutes (near-real-time)
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+RandomizedDelaySec=120
+Unit=news-ingest.service
+
+[Install]
+WantedBy=timers.target

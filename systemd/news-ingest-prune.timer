@@ -1,0 +1,11 @@
+[Unit]
+Description=Prune staged news files weekly (Sunday 03:17)
+
+[Timer]
+OnCalendar=Sun *-*-* 03:17:00
+Persistent=true
+RandomizedDelaySec=600
+Unit=news-ingest-prune.service
+
+[Install]
+WantedBy=timers.target

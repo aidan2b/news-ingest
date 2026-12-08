@@ -1,0 +1,11 @@
+[Unit]
+Description=Poll news feeds once daily at 07:00 (alternative to 15-minute timer)
+
+[Timer]
+OnCalendar=*-*-* 07:00:00
+Persistent=true
+RandomizedDelaySec=300
+Unit=news-ingest.service
+
+[Install]
+WantedBy=timers.target

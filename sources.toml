@@ -1,0 +1,59 @@
+# Personal news ingestion sources. Only stdlib RSS/Atom parsing is used.
+[settings]
+user_agent = "personal-news-reader/1.0 (personal RSS reader; local use)"
+timeout_seconds = 20
+default_delay_seconds = 1.0   # polite floor; robots.txt Crawl-delay wins if larger
+lookback_days = 14            # ignore older items on first import
+retention_days = 30           # --prune removes older staged files
+max_body_chars = 30000
+
+# OCCRP publishes official RSS feeds (full article text in content:encoded).
+# Duplicate stories across feeds are deduplicated by GUID.
+[[sources]]
+id = "occrp-main"
+name = "OCCRP"
+url = "https://www.occrp.org/en/feed"
+enabled = true
+tags = ["occrp", "osint"]
+
+[[sources]]
+id = "occrp-investigations"
+name = "OCCRP Investigations"
+url = "https://www.occrp.org/en/investigations/feed"
+enabled = true
+tags = ["occrp", "investigation", "osint"]
+
+[[sources]]
+id = "occrp-news"
+name = "OCCRP News"
+url = "https://www.occrp.org/en/news/feed"
+enabled = true
+tags = ["occrp", "news", "osint"]
+
+[[sources]]
+id = "occrp-scoops"
+name = "OCCRP Scoops"
+url = "https://www.occrp.org/en/scoops/feed"
+enabled = true
+tags = ["occrp", "scoop", "osint"]
+
+[[sources]]
+id = "occrp-features"
+name = "OCCRP Features"
+url = "https://www.occrp.org/en/features/feed"
+enabled = true
+tags = ["occrp", "feature", "osint"]
+
+[[sources]]
+id = "occrp-projects"
+name = "OCCRP Projects"
+url = "https://www.occrp.org/en/projects/feed"
+enabled = false
+tags = ["occrp", "project", "osint"]
+
+[[sources]]
+id = "occrp-announcements"
+name = "OCCRP Announcements"
+url = "https://www.occrp.org/en/announcements/feed"
+enabled = false
+tags = ["occrp", "announcement"]
